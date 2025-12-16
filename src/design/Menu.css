@@ -1,0 +1,42 @@
+.menu-container{
+    display: flex;
+    align-items: center;
+    background-color: #333;
+    color:white;
+    padding: 10px;
+    position: absolute; /*שהתפריט ישאר תקוע במקום */
+    left: 0; /*כדי לשים את התפריט בצד שמאל למעלה*/
+    top: 0;
+    height: 160px;
+
+}
+
+.logo{
+    font-size: 24px;
+    color: tomato;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  transition: color 0.3s; /* שינוי צבע הדרגתי תוך 0.3 שניות */
+}
+
+.nav-links a:hover { /* כשמתקרבים גם אם בלי ללחוץ*/
+  color: #ff9800;
+}
+
+.logout{
+  background-color: #d32f2f;
+  color: white;
+  padding: 5px ;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
