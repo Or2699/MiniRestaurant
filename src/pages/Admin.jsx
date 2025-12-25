@@ -114,12 +114,29 @@ const Admin =()=>{
         return sorted;
     }
 
+    // מיון לפי קטגוריה - מיון בועות
+    const sortByCategory = (arr)=>{
+        let sorted = [...arr];
+        for(let i=0 ;i<sorted.length ; i++){
+            for(let j=0; j<sorted.length - 1 ; j++){ //מיון לפי סדר האותיות
+                if(sorted[j].category > sorted[j + 1].category){
+                    let temp = sorted[j];
+                    sorted[j] = sorted[j + 1];
+                    sorted[j + 1] = temp;
+                }
+            }
+        }
+        return sorted;
+    }
+
     // בחירת המיון
     let displayProducts = products;
     if(sortBy == 'price') {
         displayProducts = sortByPrice(products);
     } else if(sortBy == 'orders') {
         displayProducts = sortByOrders(products);
+    } else if(sortBy == 'category') { 
+        displayProducts = sortByCategory(products);
     }
 
 
@@ -135,6 +152,7 @@ const Admin =()=>{
                 <option value="none">No Sort</option>
                 <option value="price">Sort by Price</option>
                 <option value="orders">Sort by Orders</option>
+                <option value="category">Sort by Category</option>
             </select>
         </div>
 

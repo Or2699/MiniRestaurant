@@ -21,6 +21,8 @@ const Menu=()=>{
                 <Link to='/'>Login</Link>
                 <Link to="/gallery">Home</Link>
                 <Link to="/myplate">My Plate</Link>
+                <Link to="/profile">Profile</Link>
+                {user?.isAdmin && <Link to="/admin" style={{color: 'tomato', fontWeight: 'bold'}}>Admin Panel</Link>}
                 <button onClick={handleLogout} className="logout">Logout</button>
             </div>
         </div>
