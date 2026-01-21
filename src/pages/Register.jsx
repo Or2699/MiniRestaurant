@@ -41,6 +41,7 @@ const Register = () => {
         let hasLower = false;
         let hasDigit = false;
         let hasSpecial = false;
+        const isLongEnough = userData.password.length >= 8;
 
         for(let i=0; i<userData.password.length; i++){
             const char = userData.password[i];
@@ -48,6 +49,12 @@ const Register = () => {
             else if(char >= 'a' && char <= 'z') hasLower = true;
             else if(char >= '0' && char <= '9') hasDigit = true;
             else if('!@#$%^&*'.includes(char)) hasSpecial = true;
+        }
+
+        if(!isLongEnough) {
+            newErrors.password = true;
+            isValid = false;
+            alert("הסיסמה חייבת להיות באורך של לפחות 8 תווים");
         }
 
         if (!hasUpper || !hasLower || !hasDigit || !hasSpecial) {

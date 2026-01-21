@@ -22,6 +22,8 @@ const Profile = () =>{
 
         // בדיקת סיסמה
         let hasUpper = false, hasLower = false, hasDigit = false, hasSpecial = false;
+        const isLongEnough = password.length >= 8;
+
         for (let i = 0; i < password.length; i++) {
             const char = password[i];
             if (char >= 'A' && char <= 'Z') hasUpper = true;
@@ -29,6 +31,11 @@ const Profile = () =>{
             else if (char >= '0' && char <= '9') hasDigit = true;
             else if ('!@#$%^&*'.includes(char)) hasSpecial = true;
         }
+        if (!isLongEnough) {
+            alert("הסיסמה חייבת להיות באורך של לפחות 8 תווים");
+            return false;
+        }
+
         if (!hasUpper || !hasLower || !hasDigit || !hasSpecial) {
             alert("הסיסמה חייבת להכיל: אות גדולה, קטנה, מספר ותו מיוחד");
             return false;
